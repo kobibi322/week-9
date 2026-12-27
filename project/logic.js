@@ -4,7 +4,7 @@ export const users = [];
 let ids = idMaker();
 
 function idMaker (){
-    let customerIdCount = 0;
+    let customerIdCount = Math.max(...users.map(u=> u.id), 0);
     return () => ++customerIdCount;
 }
 
