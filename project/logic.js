@@ -72,11 +72,9 @@ export function searchCustomer(){
 
 export function showCustomers(){
     if (users.length === 0) { console.log("No customers yet."); return null; }
-    const lines = users.map((user) =>`ID: ${user.id} | Name: ${user.fullName} | Account Type: ${user.accountType} | Balance: ${user.balance} | Status: ${user.isActive ? "Active" : "Closed"}`);
-  console.log("\n================================= Customers =================================");
-  console.log(lines.join("\n"));
-  return null;
-
+    console.log("\n======================= Customers =======================");
+    console.table(users);
+    return null;
 }
 
 export function deposit(){
